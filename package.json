@@ -1,0 +1,17 @@
+{
+  "name": "french-learning",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local-first French learning site.",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "test": "echo \"Tests will be configured with the learning logic.\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
