@@ -1,184 +1,39 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
-}
+.app-shell { width: min(100% - 32px, 720px); margin: 0 auto; padding: 54px 0 72px; }
+.site-header { text-align: center; margin-bottom: 30px; }
+.eyebrow { margin: 0 0 8px; color: #907246; font-size: .9rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 10px; font-family: Georgia, serif; font-size: clamp(2.25rem, 7vw, 3.6rem); line-height: 1; color: #34291f; }
+h2 { color: #34291f; font-size: 1.25rem; line-height: 1.35; }
+.intro { color: #6b6258; }
+.practice-card, .session-note { background: #fffdf8; border: 1px solid #e8dece; border-radius: 18px; box-shadow: 0 12px 30px rgb(74 53 26 / 8%); }
+.mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-bottom: 1px solid #eee5d8; }
+.mode-button { min-height: 48px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #695d50; font-size: .85rem; font-weight: 700; }
+.mode-button:hover, .mode-button:focus-visible { background: #f7f0e4; outline: none; }
+.mode-button.active { background: #e8a54c; color: #36230d; }
+.question-area { padding: 36px clamp(20px, 7vw, 54px) 42px; text-align: center; }
+.question-count { margin-bottom: 12px; color: #907246; font-size: .85rem; font-weight: 700; }
+.prompt-number, .prompt-french { display: block; margin: 30px 0; color: #34291f; font-size: clamp(3rem, 12vw, 5rem); font-weight: 800; line-height: 1; }
+.prompt-french { font-family: Georgia, serif; font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 600; }
+.listen-prompt { margin: 30px 0; }
+.listen-button, .primary-button { border: 0; border-radius: 10px; background: #e8a54c; color: #36230d; font-weight: 800; padding: 13px 18px; }
+.listen-button:hover, .primary-button:hover { background: #dc9436; }
+.listen-button:disabled { cursor: not-allowed; opacity: .55; }
+.voice-note { max-width: 370px; margin: 14px auto 0; color: #a74a38; font-size: .9rem; }
+.answer-form { display: grid; gap: 10px; text-align: left; }
+.answer-form label { color: #5f5448; font-size: .9rem; font-weight: 700; }
+.answer-form input { width: 100%; border: 2px solid #ddd1c0; border-radius: 10px; background: #fff; color: #34291f; padding: 14px; }
+.answer-form input:focus { border-color: #be7b2f; outline: 3px solid rgb(232 165 76 / 25%); }
+.answer-form .primary-button { margin-top: 8px; }
+.feedback { margin-top: 24px; padding: 18px; border-radius: 12px; text-align: left; }
+.feedback strong { display: block; margin-bottom: 5px; }
+.feedback p { margin-bottom: 8px; }
+.feedback.correct { background: #e5f3e8; color: #205c35; }
+.feedback.incorrect { background: #fff0e9; color: #863f2a; }
+.feedback .primary-button { margin-top: 6px; }
+.complete-card { padding: 30px 10px; color: #62584d; }
+.complete-card h2 { margin-bottom: 10px; }
+.session-note { margin-top: 20px; padding: 22px 26px; }
+.session-note h2 { margin-bottom: 6px; }
+.session-note p { margin-bottom: 6px; color: #62584d; }
+.session-note .muted { margin-bottom: 0; color: #897d70; font-size: .9rem; }
+@media (max-width: 520px) { .app-shell { width: min(100% - 20px, 720px); padding-top: 28px; } .mode-tabs { grid-template-columns: 1fr; } .mode-button { min-height: 42px; } .question-area { padding: 28px 20px; } }
